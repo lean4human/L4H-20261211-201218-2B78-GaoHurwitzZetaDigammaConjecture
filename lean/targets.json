@@ -24,6 +24,30 @@
           "value": "该猜想询问，两种特殊函数之差的凸性、单调性及精确仿射界，能否从黎曼 zeta 函数的情形推广到所有正的 Hurwitz 参数。"
         }
       },
+      "review": {
+        "boundary_cases": "At zero the formula is regular and has the stated endpoint value. At one the formulation takes the finite limit from the open interval on the left. The strict inequalities apply only at interior points.",
+        "correspondence": {
+          "conclusion": "The ordered conjunction asserts strict convexity and strict increase, a finite left limit, the strict lower and chord upper inequalities, and pointwise leastness of the chord among all affine upper bounds.",
+          "correspondence": "The frozen source and Lean share the same parameter, interval and quantifier order. Lean evaluates the same expression at zero, uses the left-neighborhood filter at one, and writes both inequalities and the affine-majorant implication with the published direction.",
+          "definitions": "The Lean target uses the real part of the classical Hurwitz zeta minus the digamma function at one minus the real argument. It obtains the classical Hurwitz parameter by subtracting the finite initial segment from the normalized Mathlib parameter.",
+          "hypotheses": "The Hurwitz parameter is any strictly positive real number. The shape conditions, inequalities, and affine comparisons apply on the real open unit interval.",
+          "reviewer": "site-review-DCKQuWFXODCtmSuA0KHsLE2qj6Vx5DZNz06FqlV5ZQA",
+          "scope": "The leading question in the source has the complete positive-parameter conjunction as its proposition. Henry’s earlier inequality concerns the parameter-one case. The cited Trureturing theorem refutes the conjunction through its universal strict lower bound.",
+          "source_statement": "Liwen Gao, Axioms volume fifteen, article five hundred seventy-seven, Section Four, Conjecture Two, publisher page ten, poses the complete conjunction for every positive real Hurwitz parameter."
+        },
+        "dependencies": "For positive parameters the fixed upstream normalization gives the classical Dirichlet series in its half-plane of absolute convergence and a holomorphic continuation off one. The bound interpretation uses endpoint values and ordinary affine interpolation.",
+        "domains": "The parameter and interval variable are real. Complex analytic continuation is only used to define the Hurwitz zeta before taking real values. Both coefficients of an affine majorant are real.",
+        "evidence": {
+          "audit_sha256": "27aa3512248b228b5a102af8fbe9daaaa6dd10a6427901c5c36c3409a1cf1b09",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5281072192322db2d08f674511f7ba891f526902b6731e02b1d09c90505d04b8"
+        },
+        "nonvacuity": "One is an admissible Hurwitz parameter and one half is an interior point. Under the conjecture the strict chord upper inequality makes the chord itself an affine majorant.",
+        "preparer": "site-publication-9590e5013d573e168547185ee6e6ac21a3814f8e",
+        "reviewer": "site-review-DCKQuWFXODCtmSuA0KHsLE2qj6Vx5DZNz06FqlV5ZQA",
+        "source_sha256": "27bfc01a289c14d390cbacd5e57740dc1890fb2a4617aa0093dacb4e7cc4ee71",
+        "target_digest": "c2b264f7845a6580cdd064a06794b707b47881591d80311ef31dc7a9e19e84e1"
+      },
       "source": {
         "authors": [
           "Liwen Gao"
@@ -34,7 +58,7 @@
         "revision": "9590e5013d573e168547185ee6e6ac21a3814f8e",
         "sha256": "27bfc01a289c14d390cbacd5e57740dc1890fb2a4617aa0093dacb4e7cc4ee71"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c2b264f7845a6580cdd064a06794b707b47881591d80311ef31dc7a9e19e84e1"
     }
   }
