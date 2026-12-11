@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero and negative parameters lie outside the stated domain, and positive integers lie inside it.",
+      "clause": "positive-real-parameter",
+      "conclusion": "Every geometric and inequality assertion is required for each parameter satisfying that restriction.",
+      "definitions": "The variable is the second argument of Hurwitz zeta in Gao’s definition of the difference.",
+      "dependencies": "The type and order in the Lean binder directly express the source parameter domain.",
+      "hypotheses": "Strict positivity is the source’s sole restriction on the Hurwitz parameter.",
+      "nonvacuity": "The parameter one lies in the domain and recovers the Riemann zeta specialization discussed by Gao.",
+      "quantifiers": "The outer universal quantifier ranges over all real parameters before any shape or inequality condition.",
+      "scope_and_credit": "This parameter generality belongs to Gao’s Conjecture Two. Henry’s inequality uses Riemann zeta.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula is regular at zero and gives the zero endpoint. At one only the limit of the difference enters the claim.",
+      "clause": "classical-difference",
+      "conclusion": "The normalized value minus the finite sum and the digamma implements Gao’s real-valued difference by analytic continuation.",
+      "definitions": "The remaining parameter after the ceiling shift lies in the half-open interval from zero to one, with one included. Subtracting the initial terms gives the ordinary Hurwitz series at the original parameter. The digamma is evaluated at one minus the argument.",
+      "dependencies": "The fixed upstream series and holomorphy lemmas justify the finite shift by uniqueness of analytic continuation. For real inputs the two functions in the displayed difference take real values.",
+      "hypotheses": "The parameter is positive and the real argument is below one throughout the defining formulas used by the statement.",
+      "nonvacuity": "At parameter one the shift is empty and the normalized Hurwitz value is the Riemann zeta value.",
+      "quantifiers": "The same difference is formed for each positive real parameter and each relevant real argument.",
+      "scope_and_credit": "Gao uses the classical Hurwitz zeta and digamma. Mathlib definitions and the fixed upstream shift give their representation in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A strict convex combination of two interior points stays interior, and the endpoints are outside this shape clause.",
+      "clause": "strict-convexity",
+      "conclusion": "The proposition asserts the strict Jensen inequality for the difference on that domain.",
+      "definitions": "StrictConvexOn is real strict convexity, comparing the value at a strict convex combination with the same combination of the two function values.",
+      "dependencies": "This assertion uses the same local function as both bounds. Convexity is an explicit conjunct in the Lean target.",
+      "hypotheses": "The open unit interval supplies a convex domain and the comparison uses strict convex weights.",
+      "nonvacuity": "The open unit interval contains distinct points, for example one quarter and three quarters.",
+      "quantifiers": "For each positive parameter the strict convexity comparison concerns pairs of distinct real interior points.",
+      "scope_and_credit": "The strict convexity clause comes from Gao’s sentence about both shape properties in Conjecture Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither endpoint is an argument of the monotonicity comparison.",
+      "clause": "strict-increase",
+      "conclusion": "The second shape conjunct gives strict increase throughout the interval.",
+      "definitions": "StrictMonoOn says that a strict increase of the argument between interval points entails a strict increase of the function value.",
+      "dependencies": "The function is exactly the same Hurwitz zeta and digamma difference used in the strict convexity clause.",
+      "hypotheses": "Both input points are interior, and their comparison uses the strict real order.",
+      "nonvacuity": "One quarter and three quarters are interior ordered points to which this comparison applies.",
+      "quantifiers": "For each positive parameter the comparison ranges over any two ordered points of the real open unit interval.",
+      "scope_and_credit": "Gao asserts strict increase alongside strict convexity for the whole range of positive Hurwitz parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original notation at one is one-sided. Evaluation at zero involves the digamma at one and the Hurwitz zeta away from its pole.",
+      "clause": "endpoint-values",
+      "conclusion": "The Lean existential states that the left limit is finite by requiring convergence to a real number.",
+      "definitions": "The left-neighborhood filter approaches one through arguments below one. The chord’s other endpoint uses the value of the defining difference at zero.",
+      "dependencies": "The Hurwitz Laurent expansion in Section Four and the digamma expansions explain why the difference has a finite limit after cancellation of the pole.",
+      "hypotheses": "The source chord uses the left endpoint limit at one and the regular value at zero.",
+      "nonvacuity": "Interior arguments occur arbitrarily near one from below, so the limiting filter captures a genuine approach.",
+      "quantifiers": "A real limit value is bound within each parameter instance and is shared by the chord and its optimality condition.",
+      "scope_and_credit": "This makes the endpoint notation in Gao’s displayed chord explicit. The paper uses the same conventions in its proof of Corollary One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No inequality at zero or one is asserted by this clause.",
+      "clause": "strict-lower-bound",
+      "conclusion": "The argument must be strictly less than the function value, matching the first inequality in Gao’s display.",
+      "definitions": "The left side is the argument itself and the right side is Gao’s Hurwitz zeta and digamma difference.",
+      "dependencies": "The lower bound is the first component of the pointwise pair and can be extracted from any witness for the shared endpoint limit.",
+      "hypotheses": "The interval condition enforces both strict endpoints and the parameter must be strictly positive.",
+      "nonvacuity": "One half satisfies the interval condition. The fixed refutation applies at that very point with an admissible parameter.",
+      "quantifiers": "The lower bound applies to every real argument in the open unit interval for each positive real parameter.",
+      "scope_and_credit": "Gao supplied the strict bound in Conjecture Two. Trureturing’s positive integer example contradicts this bound and thereby the full conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chord interpolates the zero value and the limit at one. Strict comparison is asserted only inside the interval.",
+      "clause": "strict-chord-upper-bound",
+      "conclusion": "The function value is strictly below the endpoint chord, with the same inequality direction as the source display.",
+      "definitions": "The formula for the chord adds the zero value to the argument times the difference of the left limit at one and the zero value.",
+      "dependencies": "The values in the chord come from the regular formula at zero and the bound real limit at one.",
+      "hypotheses": "The selected real endpoint limit is shared with this inequality, and the comparison applies inside the open interval.",
+      "nonvacuity": "The inequality has interior instances such as one half and supplies a weak affine majorant for the optimality clause.",
+      "quantifiers": "The strict upper inequality uses the same universal interior argument and fixed parameter as the lower inequality.",
+      "scope_and_credit": "Gao states this chord upper inequality in Conjecture Two as part of the complete displayed double inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Continuity at zero and the finite left limit at one force an affine majorant to dominate both endpoint values. Affine interpolation preserves that order throughout the interval.",
+      "clause": "least-affine-majorant",
+      "conclusion": "The chord is pointwise at most every such affine upper bound, giving a precise meaning to Gao’s best possible upper bound.",
+      "definitions": "An affine upper bound is the intercept plus the real slope times the argument. The displayed endpoint expression is itself affine.",
+      "dependencies": "The endpoint comparisons use the regular zero value and the one-sided limit. The quantified implication preserves the distinction between the candidate majorant and the chord.",
+      "hypotheses": "The antecedent allows a weak upper bound throughout the open interval, including a potential contact with the function.",
+      "nonvacuity": "With the strict chord bound assumed, the chord itself is a weak affine majorant and can be used as coefficients in the comparison.",
+      "quantifiers": "For all real intercepts and slopes, a majorization hypothesis over the entire interval implies a chord comparison over the entire interval.",
+      "scope_and_credit": "Gao explicitly asks for the best possible upper bound. The frozen reading makes its pointwise meaning explicit using the same endpoints.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5281072192322db2d08f674511f7ba891f526902b6731e02b1d09c90505d04b8",
+  "repository": "lean4human/L4H-20261211-201218-2B78-GaoHurwitzZetaDigammaConjecture",
+  "reviewer_operation": "site-review-DCKQuWFXODCtmSuA0KHsLE2qj6Vx5DZNz06FqlV5ZQA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full statement of Gao’s Conjecture Two on publisher page ten is accounted for. The frozen statement and assumptions fix the positive real parameter and the classical difference, both strict shape properties, the endpoint conventions, the two strict interior inequalities, and the pointwise least affine majorant. The theorem and corollary for parameter one are background. The frozen target puts the original conjunction under a single universal parameter binder, so the fixed counterexample to the lower bound refutes that entire target.",
+  "source_digest": "27bfc01a289c14d390cbacd5e57740dc1890fb2a4617aa0093dacb4e7cc4ee71",
+  "target_id": "proposition"
+}

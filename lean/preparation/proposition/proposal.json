@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is the following conjecture true for every real $q>0$?",
+      "id": "positive-real-parameter",
+      "lean_fragment": "∀ q : ℝ, 0 < q →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For real $q>0$, let $\\zeta(s,q)$ be the classical Hurwitz zeta function, obtained by analytically continuing $\\sum_{n=0}^{\\infty}(n+q)^{-s}$ from $\\operatorname{Re}(s)>1$ away from $s=1$. Let $\\psi$ be the logarithmic derivative of the gamma function. Set $F_q(s)=\\zeta(s,q)-\\psi(1-s)$ for real $0\\le s<1$. The value $F_q(0)$ uses this same formula at zero.",
+      "id": "classical-difference",
+      "lean_fragment": "    let m : ℕ := ⌈q⌉₊ - 1\n    let r : ℝ := q - (m : ℝ)\n    let F : ℝ → ℝ := fun s =>\n      (HurwitzZeta.hurwitzZeta (r : UnitAddCircle) (s : ℂ) -\n        (∑ j ∈ Finset.range m, 1 / ((j : ℂ) + (r : ℂ)) ^ (s : ℂ)) -\n        Complex.digamma (1 - (s : ℂ))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function $F_q$ is strictly convex and strictly increasing on $(0,1)$.",
+      "id": "strict-convexity",
+      "lean_fragment": "StrictConvexOn ℝ (Set.Ioo 0 1) F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function $F_q$ is strictly convex and strictly increasing on $(0,1)$.",
+      "id": "strict-increase",
+      "lean_fragment": "StrictMonoOn F (Set.Ioo 0 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its left-hand limit $L_q=\\lim_{s\\to 1^-}F_q(s)$ is finite",
+      "id": "endpoint-values",
+      "lean_fragment": "∃ L : ℝ, Tendsto F (𝓝[<] (1 : ℝ)) (𝓝 L)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s<F_q(s)",
+      "id": "strict-lower-bound",
+      "lean_fragment": "∀ s ∈ Set.Ioo (0 : ℝ) 1, s < F s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_q(s)<C_q(s),\\qquad C_q(s)=F_q(0)+(L_q-F_q(0))s.",
+      "id": "strict-chord-upper-bound",
+      "lean_fragment": "F s < F 0 + (L - F 0) * s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The affine upper bound is best possible in the pointwise sense. For every $a,b\\in\\mathbb{R}$, if $F_q(s)\\le a+bs$ for all $s\\in(0,1)$, then $C_q(s)\\le a+bs$ for all $s\\in(0,1)$.",
+      "id": "least-affine-majorant",
+      "lean_fragment": "      (∀ a b : ℝ, (∀ s ∈ Set.Ioo (0 : ℝ) 1, F s ≤ a + b * s) →\n        ∀ s ∈ Set.Ioo (0 : ℝ) 1, F 0 + (L - F 0) * s ≤ a + b * s)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9590e5013d573e168547185ee6e6ac21a3814f8e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states Gao’s full conjecture, including the left limit at one and the pointwise optimality of the endpoint chord among all real affine upper bounds.",
+      "credit": "Liwen Gao proposed the positive-parameter conjecture. The parameter-one inequalities were proposed by M. A. Henry and are treated in Gao’s first corollary. Trureturing recorded a formal refutation of Gao’s extension by a positive integer parameter.",
+      "motivation": "At parameter one, subtracting the reflected digamma function from the Riemann zeta function leads to convexity, monotonicity and sharp affine bounds. Gao asks whether these properties extend to every positive Hurwitz parameter.",
+      "statement": "Is the following conjecture true for every real $q>0$? The function $F_q$ is strictly convex and strictly increasing on $(0,1)$. Its left-hand limit $L_q=\\lim_{s\\to 1^-}F_q(s)$ is finite, and for every $s\\in(0,1)$,\n$$\ns<F_q(s)<C_q(s),\\qquad C_q(s)=F_q(0)+(L_q-F_q(0))s.\n$$\nThe affine upper bound is best possible in the pointwise sense. For every $a,b\\in\\mathbb{R}$, if $F_q(s)\\le a+bs$ for all $s\\in(0,1)$, then $C_q(s)\\le a+bs$ for all $s\\in(0,1)$.",
+      "title": "Gao’s Hurwitz zeta and digamma conjecture"
+    },
+    "zh": {
+      "contribution": "冻结命题完整陈述 Gao 的猜想，明确一点处的左极限，并将端点弦的最优性表述为它在区间内逐点不高于任意实仿射上界。",
+      "credit": "Liwen Gao提出正参数推广的猜想。参数为一时的双侧不等式由 M. A. Henry 提出，Gao 在推论一中处理。Trureturing 记录了以正整数参数使严格下界失效的形式化否证。",
+      "motivation": "当 Hurwitz 参数为一时，黎曼 zeta 函数与反射后的双伽马函数之差具有严格凸性、严格递增性及精确仿射界。Gao 询问这些性质能否推广到所有正的 Hurwitz 参数。",
+      "statement": "下述猜想是否对每个实数 $q>0$ 成立？函数 $F_q$ 在 $(0,1)$ 上严格凸且严格递增。其左极限 $L_q=\\lim_{s\\to 1^-}F_q(s)$ 有限，且对每个 $s\\in(0,1)$，\n$$\ns<F_q(s)<C_q(s),\\qquad C_q(s)=F_q(0)+(L_q-F_q(0))s.\n$$\n这里的仿射上界在逐点意义下最优。对任意 $a,b\\in\\mathbb{R}$，如果对所有 $s\\in(0,1)$ 都有 $F_q(s)\\le a+bs$，那么对所有 $s\\in(0,1)$ 都有 $C_q(s)\\le a+bs$。",
+      "title": "Liwen Gao 的 Hurwitz zeta 函数与双伽马函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-201218-2B78-GaoHurwitzZetaDigammaConjecture",
+  "review_scope": {
+    "boundary_cases": "At zero the formula is regular and has the stated endpoint value. At one the formulation takes the finite limit from the open interval on the left. The strict inequalities apply only at interior points.",
+    "correspondence": {
+      "conclusion": "The ordered conjunction asserts strict convexity and strict increase, a finite left limit, the strict lower and chord upper inequalities, and pointwise leastness of the chord among all affine upper bounds.",
+      "correspondence": "The frozen source and Lean share the same parameter, interval and quantifier order. Lean evaluates the same expression at zero, uses the left-neighborhood filter at one, and writes both inequalities and the affine-majorant implication with the published direction.",
+      "definitions": "The Lean target uses the real part of the classical Hurwitz zeta minus the digamma function at one minus the real argument. It obtains the classical Hurwitz parameter by subtracting the finite initial segment from the normalized Mathlib parameter.",
+      "hypotheses": "The Hurwitz parameter is any strictly positive real number. The shape conditions, inequalities, and affine comparisons apply on the real open unit interval.",
+      "reviewer": "site-review-DCKQuWFXODCtmSuA0KHsLE2qj6Vx5DZNz06FqlV5ZQA",
+      "scope": "The leading question in the source has the complete positive-parameter conjunction as its proposition. Henry’s earlier inequality concerns the parameter-one case. The cited Trureturing theorem refutes the conjunction through its universal strict lower bound.",
+      "source_statement": "Liwen Gao, Axioms volume fifteen, article five hundred seventy-seven, Section Four, Conjecture Two, publisher page ten, poses the complete conjunction for every positive real Hurwitz parameter."
+    },
+    "dependencies": "For positive parameters the fixed upstream normalization gives the classical Dirichlet series in its half-plane of absolute convergence and a holomorphic continuation off one. The bound interpretation uses endpoint values and ordinary affine interpolation.",
+    "domains": "The parameter and interval variable are real. Complex analytic continuation is only used to define the Hurwitz zeta before taking real values. Both coefficients of an affine majorant are real.",
+    "nonvacuity": "One is an admissible Hurwitz parameter and one half is an interior point. Under the conjecture the strict chord upper inequality makes the chord itself an affine majorant.",
+    "preparer": "site-publication-9590e5013d573e168547185ee6e6ac21a3814f8e",
+    "reviewer": "site-review-DCKQuWFXODCtmSuA0KHsLE2qj6Vx5DZNz06FqlV5ZQA",
+    "source_sha256": "27bfc01a289c14d390cbacd5e57740dc1890fb2a4617aa0093dacb4e7cc4ee71",
+    "target_digest": "c2b264f7845a6580cdd064a06794b707b47881591d80311ef31dc7a9e19e84e1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Liwen Gao"
+    ],
+    "locator": "Section Four, Conjecture Two, page ten of the publisher PDF",
+    "path": "README.md",
+    "prior_credit": "Liwen Gao posed the positive-parameter extension and treated the parameter-one case in Theorem One and Corollary One, building on a conjecture of M. A. Henry. Trureturing recorded a refutation of the extension by a positive integer parameter.",
+    "revision": "9590e5013d573e168547185ee6e6ac21a3814f8e",
+    "sha256": "27bfc01a289c14d390cbacd5e57740dc1890fb2a4617aa0093dacb4e7cc4ee71"
+  },
+  "source_digest": "27bfc01a289c14d390cbacd5e57740dc1890fb2a4617aa0093dacb4e7cc4ee71",
+  "sources": {
+    "README.md": {
+      "sha256": "27bfc01a289c14d390cbacd5e57740dc1890fb2a4617aa0093dacb4e7cc4ee71"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set Filter Complex\nopen scoped Topology BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℝ, 0 < q →\n    let m : ℕ := ⌈q⌉₊ - 1\n    let r : ℝ := q - (m : ℝ)\n    let F : ℝ → ℝ := fun s =>\n      (HurwitzZeta.hurwitzZeta (r : UnitAddCircle) (s : ℂ) -\n        (∑ j ∈ Finset.range m, 1 / ((j : ℂ) + (r : ℂ)) ^ (s : ℂ)) -\n        Complex.digamma (1 - (s : ℂ))).re\n    StrictConvexOn ℝ (Set.Ioo 0 1) F ∧\n    StrictMonoOn F (Set.Ioo 0 1) ∧\n    ∃ L : ℝ, Tendsto F (𝓝[<] (1 : ℝ)) (𝓝 L) ∧\n      (∀ s ∈ Set.Ioo (0 : ℝ) 1, s < F s ∧ F s < F 0 + (L - F 0) * s) ∧\n      (∀ a b : ℝ, (∀ s ∈ Set.Ioo (0 : ℝ) 1, F s ≤ a + b * s) →\n        ∀ s ∈ Set.Ioo (0 : ℝ) 1, F 0 + (L - F 0) * s ≤ a + b * s)\n",
+    "state": "preparing",
+    "target_digest": "c2b264f7845a6580cdd064a06794b707b47881591d80311ef31dc7a9e19e84e1"
+  },
+  "target_id": "proposition"
+}
